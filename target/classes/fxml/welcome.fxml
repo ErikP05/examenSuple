@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controllers.WelcomeController"
+            style="-fx-background-color: #f8f9fa;">
+
+    <center>
+        <VBox fx:id="welcomeContainer" alignment="CENTER" spacing="20" 
+              style="-fx-padding: 50; -fx-alignment: center;">
+            <Label text="Bienvenido al Sistema BioSystem" 
+                   style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label fx:id="messageLabel" 
+                   style="-fx-font-size: 16; -fx-text-fill: #7f8c8d;"/>
+            <Label text="Sistema de Gestión de Laboratorio Biológico" 
+                   style="-fx-font-size: 14; -fx-text-fill: #95a5a6;"/>
+        </VBox>
+    </center>
+</BorderPane>

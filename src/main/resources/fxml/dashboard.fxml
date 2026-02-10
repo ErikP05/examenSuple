@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controllers.DashboardController"
+            style="-fx-font-family: 'Segoe UI';">
+
+    <!-- Header -->
+    <top>
+        <VBox style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <Label text="BioSystem Laboratory Dashboard" 
+                   style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+            <Label text="Sistema de Gestión de Biólogos y Animales Mutados" 
+                   style="-fx-text-fill: #ecf0f1; -fx-font-size: 12;"/>
+        </VBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="20" style="-fx-padding: 20;">
+            <!-- Statistics Section -->
+            <HBox spacing="20">
+                <VBox style="-fx-border-color: #3498db; -fx-border-radius: 5; -fx-padding: 15; -fx-style: -fx-background-color: #ecf0f1;">
+                    <Label text="Total Biólogos" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalBiologosLabel" text="0" 
+                           style="-fx-font-size: 28; -fx-text-fill: #3498db; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox style="-fx-border-color: #2ecc71; -fx-border-radius: 5; -fx-padding: 15; -fx-style: -fx-background-color: #ecf0f1;">
+                    <Label text="Total Animales" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalAnimalesLabel" text="0" 
+                           style="-fx-font-size: 28; -fx-text-fill: #2ecc71; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox style="-fx-border-color: #e74c3c; -fx-border-radius: 5; -fx-padding: 15; -fx-style: -fx-background-color: #ecf0f1;">
+                    <Label text="En Experimento" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                    <Label fx:id="animalesExperimentoLabel" text="0" 
+                           style="-fx-font-size: 28; -fx-text-fill: #e74c3c; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Tabs for Navigation -->
+            <TabPane fx:id="mainTabPane" style="-fx-tab-min-width: 120;">
+                <!-- Biólogos Tab -->
+                <Tab text="Biólogos" closable="false">
+                    <fx:include source="biologo.fxml"/>
+                </Tab>
+
+                <!-- Animales Mutados Tab -->
+                <Tab text="Animales Mutados" closable="false">
+                    <fx:include source="animal_mutado.fxml"/>
+                </Tab>
+
+                <!-- About Tab -->
+                <Tab text="Ayuda" closable="false">
+                    <VBox spacing="10" style="-fx-padding: 15;">
+                        <Label text="Sistema BioSystem Laboratory" 
+                               style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                        <TextArea wrapText="true" editable="false" 
+                                  text="Este sistema permite gestionar información sobre biólogos y animales mutados en un laboratorio de investigación.
+
+Características principales:
+- Gestión de Biólogos: Crear, editar y eliminar registros de biólogos
+- Gestión de Animales Mutados: Registrar y monitorear animales en experimentación
+- Persistencia en JSON: Todos los datos se guardan automáticamente
+- Autenticación Segura: Acceso solo mediante credenciales válidas
+
+Versión: 1.0.0
+Desarrollado con: Java 17 + JavaFX + Gson"/>
+                    </VBox>
+                </Tab>
+            </TabPane>
+        </VBox>
+    </center>
+
+    <!-- Footer -->
+    <bottom>
+        <HBox style="-fx-background-color: #ecf0f1; -fx-padding: 10;">
+            <Label text="BioSystem Laboratory © 2024" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Sistema ejecutable - Interfaz gráfica completa" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
