@@ -1,0 +1,16 @@
+GOOD: Panthera leo dispar¢ Arma(s) Munici¢n Explosiva
+GOOD: Panthera tigris dispar¢ Arma(s) Munici¢n Perforante
+GOOD: Ursus arctos dispar¢ Arma(s) Munici¢n Incendiaria
+GOOD: Canis lupus dispar¢ Arma(s) Munici¢n Venenosa
+GOOD: Ursus arctos dispar¢ Arma(s) Munici¢n Aturdidora
+GOOD: Ursus arctos dispar¢ Arma(s) Munici¢n Congelante
+GOOD: Panthera tigris dispar¢ Arma(s) Munici¢n µcida
+GOOD: EPPerro dispar¢ Arma(s) con Munici¢n Explosiva
+GOOD: EPPerro entrenado. Nivel: 1
+GOOD: EPPerro entrenado. Nivel: 2
+GOOD: EPPerro dispar¢ Arma(s) con Munici¢n Explosiva
+GOOD: EPPerro dispar¢ Arma(s) con Munici¢n Perforante
+GOOD: EPPerro dispar¢ Arma(s) con Munici¢n Incendiaria
+GOOD: EPPerro entrenado. Nivel: 1
+GOOD: EPPerro entrenado. Nivel: 1
+GOOD: EPPerro entrenado. Nivel: 3

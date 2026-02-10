@@ -9,39 +9,27 @@
       fx:controller="app.controllers.AnimalMutadoController"
       spacing="10" style="-fx-padding: 15;">
 
-    <!-- Formulario de Entrada -->
+    <!-- Panel de Control de Mutaciones -->
     <VBox spacing="5" style="-fx-border-color: #bdc3c7; -fx-border-radius: 3; -fx-padding: 10;">
-        <Label text="Agregar Nuevo Animal Mutado" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+        <Label text="Grupo de Estudio: Perros Pilatuña" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
         
-        <HBox spacing="10">
-            <TextField fx:id="nombreInput" promptText="Nombre del animal" prefWidth="150"/>
-            <TextField fx:id="especieInput" promptText="Especie original" prefWidth="150"/>
-            <TextField fx:id="mutacionInput" promptText="Tipo de mutación ADN" prefWidth="150"/>
-            <TextField fx:id="biologoInput" promptText="ID Biólogo asignado" prefWidth="130"/>
-        </HBox>
-
-        <HBox spacing="10">
-            <Label text="Tasa de Mortalidad (%):"/>
-            <Spinner fx:id="tasaMortalidadSpinner" prefWidth="80"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Especie Fija: Perro" style="-fx-text-fill: #7f8c8d; -fx-italic: true;"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Agregar Animal" onAction="#agregarAnimal" 
-                    style="-fx-padding: 8 15; -fx-font-size: 11;"/>
-            <Button text="Eliminar Seleccionado" onAction="#eliminarAnimal" 
-                    style="-fx-padding: 8 15; -fx-font-size: 11; -fx-text-fill: white; -fx-background-color: #e74c3c;"/>
-            <Button text="Iniciar Experimento" onAction="#iniciarExperimento" 
-                    style="-fx-padding: 8 15; -fx-font-size: 11; -fx-text-fill: white; -fx-background-color: #f39c12;"/>
+            <Button text="Ejecutar Mutación" onAction="#epEjecutarMutacion" 
+                    style="-fx-padding: 8 20; -fx-font-size: 11; -fx-text-fill: white; -fx-background-color: #f39c12; -fx-font-weight: bold;"/>
         </HBox>
 
-        <Label fx:id="statusLabel" style="-fx-text-fill: #27ae60; -fx-font-size: 11;"/>
+        <Label fx:id="epStatusLabel" style="-fx-text-fill: #27ae60; -fx-font-size: 11;"/>
     </VBox>
 
     <!-- Tabla de Animales -->
-    <TableView fx:id="animalesTable" VBox.vgrow="ALWAYS">
+    <TableView fx:id="epAnimalesTable" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="idColumn" text="ID" prefWidth="120"/>
-            <TableColumn fx:id="nombreColumn" text="Nombre" prefWidth="120"/>
-            <TableColumn fx:id="especieColumn" text="Especie Original" prefWidth="130"/>
-            <TableColumn fx:id="mutacionColumn" text="Mutación ADN" prefWidth="200"/>
+            <TableColumn fx:id="epIdColumn" text="ID" prefWidth="120"/>
+            <TableColumn fx:id="epNombreColumn" text="Nombre" prefWidth="120"/>
+            <TableColumn fx:id="epEspecieColumn" text="Especie Original" prefWidth="130"/>
+            <TableColumn fx:id="epMutacionColumn" text="Mutación ADN" prefWidth="200"/>
         </columns>
     </TableView>
 </VBox>

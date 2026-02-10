@@ -16,6 +16,14 @@
                    style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
             <Label text="Sistema de Gestión de Biólogos y Animales Mutados" 
                    style="-fx-text-fill: #ecf0f1; -fx-font-size: 12;"/>
+            
+            <Separator style="-fx-background-color: #34495e; -fx-padding: 5 0;"/>
+            
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="Alumno: Erik Pilatuña" style="-fx-text-fill: #f1c40f; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                <Label text="|" style="-fx-text-fill: #95a5a6;"/>
+                <Label text="Cédula: 1752290591" style="-fx-text-fill: #f1c40f; -fx-font-size: 14; -fx-font-weight: bold;"/>
+            </HBox>
         </VBox>
     </top>
 
@@ -26,19 +34,19 @@
             <HBox spacing="20">
                 <VBox style="-fx-border-color: #3498db; -fx-border-radius: 5; -fx-padding: 15; -fx-style: -fx-background-color: #ecf0f1;">
                     <Label text="Total Biólogos" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                    <Label fx:id="totalBiologosLabel" text="0" 
+                    <Label fx:id="epTotalBiologosLabel" text="0" 
                            style="-fx-font-size: 28; -fx-text-fill: #3498db; -fx-font-weight: bold;"/>
                 </VBox>
 
                 <VBox style="-fx-border-color: #2ecc71; -fx-border-radius: 5; -fx-padding: 15; -fx-style: -fx-background-color: #ecf0f1;">
                     <Label text="Total Animales" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                    <Label fx:id="totalAnimalesLabel" text="0" 
+                    <Label fx:id="epTotalAnimalesLabel" text="0" 
                            style="-fx-font-size: 28; -fx-text-fill: #2ecc71; -fx-font-weight: bold;"/>
                 </VBox>
 
                 <VBox style="-fx-border-color: #e74c3c; -fx-border-radius: 5; -fx-padding: 15; -fx-style: -fx-background-color: #ecf0f1;">
                     <Label text="En Experimento" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                    <Label fx:id="animalesExperimentoLabel" text="0" 
+                    <Label fx:id="epAnimalesExperimentoLabel" text="0" 
                            style="-fx-font-size: 28; -fx-text-fill: #e74c3c; -fx-font-weight: bold;"/>
                 </VBox>
             </HBox>
@@ -55,23 +63,9 @@
                     <fx:include source="animal_mutado.fxml"/>
                 </Tab>
 
-                <!-- About Tab -->
-                <Tab text="Ayuda" closable="false">
-                    <VBox spacing="10" style="-fx-padding: 15;">
-                        <Label text="Sistema BioSystem Laboratory" 
-                               style="-fx-font-size: 16; -fx-font-weight: bold;"/>
-                        <TextArea wrapText="true" editable="false" 
-                                  text="Este sistema permite gestionar información sobre biólogos y animales mutados en un laboratorio de investigación.
-
-Características principales:
-- Gestión de Biólogos: Crear, editar y eliminar registros de biólogos
-- Gestión de Animales Mutados: Registrar y monitorear animales en experimentación
-- Persistencia en JSON: Todos los datos se guardan automáticamente
-- Autenticación Segura: Acceso solo mediante credenciales válidas
-
-Versión: 1.0.0
-Desarrollado con: Java 17 + JavaFX + Gson"/>
-                    </VBox>
+                <!-- Entrenamiento Tab -->
+                <Tab text="Entrenamiento" closable="false">
+                    <fx:include source="entrenamiento.fxml"/>
                 </Tab>
             </TabPane>
         </VBox>

@@ -1,85 +1,95 @@
 package app.services;
 
-import app.models.Biologo;
+import app.models.EPBiologo;
 import app.repositories.BiologoRepository;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Servicio de lógica de negocio para Biólogos.
+ * Servicio de logica de negocio para Biologos.
+ * //Refactorización: Uso de EPBiologo y eliminación de años de experiencia.
  */
 public class BiologoService {
-    private final BiologoRepository repository;
+    private final BiologoRepository epRepository;
 
     public BiologoService() {
-        this.repository = new BiologoRepository();
+        this.epRepository = new BiologoRepository();
     }
 
     /**
-     * Obtiene todos los biólogos activos.
+     * Obtiene todos los biologos activos.
      */
-    public List<Biologo> obtenerTodosBiologos() {
-        return repository.findAll();
+    public List<EPBiologo> epObtenerTodosBiologos() {
+        return epRepository.epFindAll();
     }
 
     /**
-     * Obtiene un biólogo por ID.
+     * Obtiene un biologo por ID.
      */
-    public Optional<Biologo> obtenerBiologoPorId(String id) {
-        return repository.findById(id);
+    public Optional<EPBiologo> epObtenerBiologoPorId(String epCedula) {
+        return epRepository.epFindById(epCedula);
     }
 
     /**
-     * Crea un nuevo biólogo.
+     * Crea un nuevo biologo.
      */
-    public Biologo crearBiologo(String nombre, String especialidad, String email, int yearsExperience) {
-        Biologo biologo = new Biologo(
-                UUID.randomUUID().toString(),
-                nombre,
-                especialidad,
-                email,
-                yearsExperience
-        );
-        repository.save(biologo);
-        return biologo;
+    public EPBiologo epCrearBiologo(String epNombre, String epEspecialidad, String epEmail, int epYearsExperience) {
+        // epYearsExperience se ignora en el modelo EPBiologo
+        EPBiologo epBiologo = new EPBiologo(
+                UUID.randomUUID().toString(), // Generamos una cedula/ID unico
+                epNombre,
+                epEspecialidad,
+                epEmail);
+        epRepository.epSave(epBiologo);
+        return epBiologo;
     }
 
     /**
-     * Actualiza un biólogo existente.
+     * Actualiza un biologo existente.
      */
-    public void actualizarBiologo(Biologo biologo) {
-        if (repository.exists(biologo.getId())) {
-            repository.update(biologo);
+    public void epActualizarBiologo(EPBiologo epBiologo) {
+        if (epRepository.epExists(epBiologo.epGetCedula())) {
+            epRepository.epUpdate(epBiologo);
         } else {
-            throw new IllegalArgumentException("Biólogo no encontrado: " + biologo.getId());
+            throw new IllegalArgumentException("Biologo no encontrado: " + epBiologo.epGetCedula());
         }
     }
 
     /**
-     * Elimina un biólogo.
+     * Elimina un biologo.
      */
-    public void eliminarBiologo(String id) {
-        if (repository.exists(id)) {
-            repository.delete(id);
+    public void epEliminarBiologo(String epCedula) {
+        if (this.epExists(epCedula)) {
+            epRepository.epDelete(epCedula);
         } else {
-            throw new IllegalArgumentException("Biólogo no encontrado: " + id);
+            throw new IllegalArgumentException("Biologo no encontrado: " + epCedula);
         }
     }
 
     /**
-     * Obtiene el número total de biólogos.
+     * Verifica si un biologo existe.
      */
-    public int obtenerTotalBiologos() {
-        return obtenerTodosBiologos().size();
+    public boolean epExists(String epCedula) {
+        if (epCedula == null)
+            return false;
+        return epObtenerTodosBiologos().stream()
+                .anyMatch(epB -> epB.epGetCedula() != null && epB.epGetCedula().equals(epCedula));
     }
 
     /**
-     * Obtiene biólogos por especialidad.
+     * Obtiene el numero total de biologos.
      */
-    public List<Biologo> obtenerBiologosPorEspecialidad(String especialidad) {
-        return obtenerTodosBiologos().stream()
-                .filter(b -> b.getEspecialidad().equalsIgnoreCase(especialidad))
+    public int epObtenerTotalBiologos() {
+        return epObtenerTodosBiologos().size();
+    }
+
+    /**
+     * Obtiene biologos por especialidad.
+     */
+    public List<EPBiologo> epObtenerBiologosPorEspecialidad(String epEspecialidad) {
+        return epObtenerTodosBiologos().stream()
+                .filter(epB -> epB.epGetEspecialidad().equalsIgnoreCase(epEspecialidad))
                 .toList();
     }
 }

@@ -1,0 +1,3 @@
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: Unknown module: javafx.graphics specified to --enable-native-access
+no main manifest attribute, in target\BioSystem-Lab-1.0.0.jar

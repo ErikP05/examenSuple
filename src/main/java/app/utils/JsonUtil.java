@@ -12,16 +12,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Utilidad para manejar serialización/deserialización JSON.
+ * Utilidad para manejar serializacion/deserializacion JSON.
  */
 public class JsonUtil {
-    private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
-    private static final String DATA_DIR = "src/main/resources/data";
+    private static final Gson epGson = new GsonBuilder().setPrettyPrinting().create();
+    private static final String epDataDir = "src/main/resources/data";
 
     static {
         // Crear directorio de datos si no existe
         try {
-            Files.createDirectories(Paths.get(DATA_DIR));
+            Files.createDirectories(Paths.get(epDataDir));
         } catch (IOException e) {
             System.err.println("Error creando directorio de datos: " + e.getMessage());
         }
@@ -30,21 +30,21 @@ public class JsonUtil {
     /**
      * Lee una lista de objetos desde un archivo JSON.
      */
-    public static <T> List<T> readList(String filename, Class<T> type) {
-        Path path = Paths.get(DATA_DIR, filename);
-        
+    public static <T> List<T> epReadList(String epFilename, Class<T> epType) {
+        Path epPath = Paths.get(epDataDir, epFilename);
+
         try {
-            if (Files.exists(path)) {
-                String content = new String(Files.readAllBytes(path));
-                if (content.trim().isEmpty()) {
+            if (Files.exists(epPath)) {
+                String epContent = new String(Files.readAllBytes(epPath));
+                if (epContent.trim().isEmpty()) {
                     return new ArrayList<>();
                 }
-                Type listType = TypeToken.getParameterized(List.class, type).getType();
-                List<T> list = gson.fromJson(content, listType);
-                return list != null ? list : new ArrayList<>();
+                Type epListType = TypeToken.getParameterized(List.class, epType).getType();
+                List<T> epList = epGson.fromJson(epContent, epListType);
+                return epList != null ? epList : new ArrayList<>();
             }
         } catch (IOException e) {
-            System.err.println("Error leyendo archivo " + filename + ": " + e.getMessage());
+            System.err.println("Error leyendo archivo " + epFilename + ": " + e.getMessage());
         }
         return new ArrayList<>();
     }
@@ -52,33 +52,33 @@ public class JsonUtil {
     /**
      * Escribe una lista de objetos en un archivo JSON.
      */
-    public static <T> void writeList(String filename, List<T> list) {
-        Path path = Paths.get(DATA_DIR, filename);
-        
+    public static <T> void epWriteList(String epFilename, List<T> epList) {
+        Path epPath = Paths.get(epDataDir, epFilename);
+
         try {
-            String json = gson.toJson(list);
-            Files.write(path, json.getBytes());
+            String epJson = epGson.toJson(epList);
+            Files.write(epPath, epJson.getBytes());
         } catch (IOException e) {
-            System.err.println("Error escribiendo archivo " + filename + ": " + e.getMessage());
+            System.err.println("Error escribiendo archivo " + epFilename + ": " + e.getMessage());
         }
     }
 
     /**
      * Lee un objeto desde un archivo JSON.
      */
-    public static <T> T readObject(String filename, Class<T> type) {
-        Path path = Paths.get(DATA_DIR, filename);
-        
+    public static <T> T epReadObject(String epFilename, Class<T> epType) {
+        Path epPath = Paths.get(epDataDir, epFilename);
+
         try {
-            if (Files.exists(path)) {
-                String content = new String(Files.readAllBytes(path));
-                if (content.trim().isEmpty()) {
+            if (Files.exists(epPath)) {
+                String epContent = new String(Files.readAllBytes(epPath));
+                if (epContent.trim().isEmpty()) {
                     return null;
                 }
-                return gson.fromJson(content, type);
+                return epGson.fromJson(epContent, epType);
             }
         } catch (IOException e) {
-            System.err.println("Error leyendo archivo " + filename + ": " + e.getMessage());
+            System.err.println("Error leyendo archivo " + epFilename + ": " + e.getMessage());
         }
         return null;
     }
@@ -86,14 +86,14 @@ public class JsonUtil {
     /**
      * Escribe un objeto en un archivo JSON.
      */
-    public static <T> void writeObject(String filename, T object) {
-        Path path = Paths.get(DATA_DIR, filename);
-        
+    public static <T> void epWriteObject(String epFilename, T epObject) {
+        Path epPath = Paths.get(epDataDir, epFilename);
+
         try {
-            String json = gson.toJson(object);
-            Files.write(path, json.getBytes());
+            String epJson = epGson.toJson(epObject);
+            Files.write(epPath, epJson.getBytes());
         } catch (IOException e) {
-            System.err.println("Error escribiendo archivo " + filename + ": " + e.getMessage());
+            System.err.println("Error escribiendo archivo " + epFilename + ": " + e.getMessage());
         }
     }
 }

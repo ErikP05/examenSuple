@@ -10,11 +10,11 @@
             style="-fx-background-color: #f8f9fa;">
 
     <center>
-        <VBox fx:id="welcomeContainer" alignment="CENTER" spacing="20" 
+        <VBox fx:id="epWelcomeContainer" alignment="CENTER" spacing="20" 
               style="-fx-padding: 50; -fx-alignment: center;">
             <Label text="Bienvenido al Sistema BioSystem" 
                    style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
-            <Label fx:id="messageLabel" 
+            <Label fx:id="epMessageLabel" 
                    style="-fx-font-size: 16; -fx-text-fill: #7f8c8d;"/>
             <Label text="Sistema de Gestión de Laboratorio Biológico" 
                    style="-fx-font-size: 14; -fx-text-fill: #95a5a6;"/>

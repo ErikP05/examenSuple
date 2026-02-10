@@ -1,0 +1,10 @@
+Munición Explosiva
+Munición Perforante
+Munición Incendiaria
+Munición Venenosa
+Munición Aturdidora
+Munición Congelante
+Munición Ácida
+Munición Eléctrica
+Munición Sónica
+Munición Nuclear

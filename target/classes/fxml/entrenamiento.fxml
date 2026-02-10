@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" 
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="app.controllers.EntrenamientoController"
+      spacing="15" style="-fx-padding: 20;">
+
+    <Label text="Gestión de Entrenamiento de Caninos" 
+           style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    
+    <Label text="Entrene a los perros del grupo de estudio para mejorar sus habilidades." 
+           style="-fx-font-style: italic; -fx-text-fill: #7f8c8d;"/>
+
+    <TableView fx:id="epEntrenamientoTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="epNombreColumn" text="Nombre del Perro" prefWidth="150"/>
+            <TableColumn fx:id="epSexoColumn" text="Sexo" prefWidth="100"/>
+            <TableColumn fx:id="epArmasColumn" text="Armas" prefWidth="100"/>
+            <TableColumn fx:id="epEntrenamientoColumn" text="Nivel Entrenamiento" prefWidth="150"/>
+            <TableColumn fx:id="epEstadoColumn" text="Estado" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Label fx:id="epStatusLabel" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+        <Button text="Entrenar Perro Seleccionado" onAction="#epEntrenarSeleccionado" 
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-weight: bold;"/>
+    </HBox>
+
+</VBox>

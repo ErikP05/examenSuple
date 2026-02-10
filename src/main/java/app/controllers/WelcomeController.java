@@ -8,19 +8,19 @@ import javafx.scene.layout.VBox;
  * Controlador para la pantalla de bienvenida.
  */
 public class WelcomeController {
-    
-    @FXML
-    private VBox welcomeContainer;
 
     @FXML
-    private Label messageLabel;
+    private VBox epWelcomeContainer;
 
     @FXML
-    public void initialize() {
-        messageLabel.setText("Bienvenido al Sistema de Laboratorio Biológico");
+    private Label epMessageLabel;
+
+    @FXML
+    public void epInitialize() {
+        epMessageLabel.setText("Bienvenido al Sistema de Laboratorio Biologico");
     }
 
-    public void showMessage(String message) {
-        messageLabel.setText(message);
+    public void epShowMessage(String epMessage) {
+        epMessageLabel.setText(epMessage);
     }
 }

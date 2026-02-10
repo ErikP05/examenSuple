@@ -1,6 +1,6 @@
 package app.controllers;
 
-import app.models.Biologo;
+import app.models.EPBiologo;
 import app.services.BiologoService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -8,111 +8,108 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 /**
- * Controlador para gestión de Biólogos.
+ * Controlador para gestion de Biologos.
  */
 public class BiologoController {
-    
-    @FXML
-    private TableView<Biologo> biologosTable;
 
     @FXML
-    private TableColumn<Biologo, String> idColumn;
+    private TableView<EPBiologo> epBiologosTable;
 
     @FXML
-    private TableColumn<Biologo, String> nombreColumn;
+    private TableColumn<EPBiologo, String> epIdColumn;
 
     @FXML
-    private TableColumn<Biologo, String> especialidadColumn;
+    private TableColumn<EPBiologo, String> epNombreColumn;
 
     @FXML
-    private TableColumn<Biologo, String> emailColumn;
+    private TableColumn<EPBiologo, String> epEspecialidadColumn;
 
     @FXML
-    private TextField nombreInput;
+    private TableColumn<EPBiologo, String> epEmailColumn;
 
     @FXML
-    private TextField especialidadInput;
+    private TextField epNombreInput;
 
     @FXML
-    private TextField emailInput;
+    private TextField epEspecialidadInput;
 
     @FXML
-    private Spinner<Integer> yearsSpinner;
+    private TextField epEmailInput;
 
     @FXML
-    private Label statusLabel;
-
-    private BiologoService biologoService;
+    private Spinner<Integer> epYearsSpinner;
 
     @FXML
-    public void initialize() {
-        this.biologoService = new BiologoService();
-        configurarTabla();
-        cargarBiologos();
-        configurarSpinner();
+    private Label epStatusLabel;
+
+    private BiologoService epBiologoService;
+
+    @FXML
+    public void epInitialize() {
+        this.epBiologoService = new BiologoService();
+        epConfigurarTabla();
+        epCargarBiologos();
     }
 
-    private void configurarTabla() {
-        idColumn.setCellValueFactory(cellData -> new javafx.beans.property.SimpleStringProperty(cellData.getValue().getId()));
-        nombreColumn.setCellValueFactory(cellData -> new javafx.beans.property.SimpleStringProperty(cellData.getValue().getNombre()));
-        especialidadColumn.setCellValueFactory(cellData -> new javafx.beans.property.SimpleStringProperty(cellData.getValue().getEspecialidad()));
-        emailColumn.setCellValueFactory(cellData -> new javafx.beans.property.SimpleStringProperty(cellData.getValue().getEmail()));
+    private void epConfigurarTabla() {
+        epIdColumn.setCellValueFactory(
+                epCellData -> new javafx.beans.property.SimpleStringProperty(epCellData.getValue().epGetCedula()));
+        epNombreColumn.setCellValueFactory(
+                epCellData -> new javafx.beans.property.SimpleStringProperty(epCellData.getValue().epGetNombre()));
+        epEspecialidadColumn.setCellValueFactory(
+                epCellData -> new javafx.beans.property.SimpleStringProperty(
+                        epCellData.getValue().epGetEspecialidad()));
+        epEmailColumn.setCellValueFactory(
+                epCellData -> new javafx.beans.property.SimpleStringProperty(epCellData.getValue().epGetEmail()));
     }
 
-    private void configurarSpinner() {
-        yearsSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 60, 0));
-    }
-
-    private void cargarBiologos() {
-        ObservableList<Biologo> biologos = FXCollections.observableArrayList(
-                biologoService.obtenerTodosBiologos()
-        );
-        biologosTable.setItems(biologos);
+    private void epCargarBiologos() {
+        ObservableList<EPBiologo> epBiologos = FXCollections.observableArrayList(
+                epBiologoService.epObtenerTodosBiologos());
+        epBiologosTable.setItems(epBiologos);
     }
 
     @FXML
-    public void agregarBiologo() {
-        String nombre = nombreInput.getText();
-        String especialidad = especialidadInput.getText();
-        String email = emailInput.getText();
-        int years = yearsSpinner.getValue();
+    public void epAgregarBiologo() {
+        String epNombre = epNombreInput.getText();
+        String epEspecialidad = epEspecialidadInput.getText();
+        String epEmail = epEmailInput.getText();
 
-        if (nombre.isEmpty() || especialidad.isEmpty() || email.isEmpty()) {
-            statusLabel.setText("Error: Completa todos los campos");
+        if (epNombre.isEmpty() || epEspecialidad.isEmpty() || epEmail.isEmpty()) {
+            epStatusLabel.setText("Error: Completa todos los campos");
             return;
         }
 
         try {
-            biologoService.crearBiologo(nombre, especialidad, email, years);
-            statusLabel.setText("✓ Biólogo agregado exitosamente");
-            limpiarFormulario();
-            cargarBiologos();
-        } catch (Exception e) {
-            statusLabel.setText("Error: " + e.getMessage());
+            epBiologoService.epCrearBiologo(epNombre, epEspecialidad, epEmail, 0);
+            epStatusLabel.setText("[+] Biologo agregado exitosamente");
+            epLimpiarFormulario();
+            epCargarBiologos();
+        } catch (Exception epE) {
+            epStatusLabel.setText("Error: " + epE.getMessage());
         }
     }
 
     @FXML
-    public void eliminarBiologo() {
-        Biologo selected = biologosTable.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            statusLabel.setText("Error: Selecciona un biólogo");
+    public void epEliminarBiologo() {
+        EPBiologo epSelected = epBiologosTable.getSelectionModel().getSelectedItem();
+        if (epSelected == null) {
+            epStatusLabel.setText("Error: Selecciona un biologo");
             return;
         }
 
         try {
-            biologoService.eliminarBiologo(selected.getId());
-            statusLabel.setText("✓ Biólogo eliminado");
-            cargarBiologos();
-        } catch (Exception e) {
-            statusLabel.setText("Error: " + e.getMessage());
+            epBiologoService.epEliminarBiologo(epSelected.epGetCedula());
+            epStatusLabel.setText("[+] Biologo eliminado");
+            epCargarBiologos();
+        } catch (Exception epE) {
+            epStatusLabel.setText("Error: " + epE.getMessage());
         }
     }
 
-    private void limpiarFormulario() {
-        nombreInput.clear();
-        especialidadInput.clear();
-        emailInput.clear();
-        yearsSpinner.getValueFactory().setValue(0);
+    private void epLimpiarFormulario() {
+        epNombreInput.clear();
+        epEspecialidadInput.clear();
+        epEmailInput.clear();
     }
 }

@@ -1,65 +1,72 @@
 package app.repositories;
 
-import app.models.Biologo;
+import app.models.EPBiologo;
 import app.utils.JsonUtil;
 import java.util.List;
 import java.util.Optional;
 
 /**
- * Repositorio para gestionar la persistencia de Biólogos.
+ * Repositorio para gestionar la persistencia de Biologos.
+ * //Refactorización: Uso de EPBiologo y cedula como ID.
  */
 public class BiologoRepository {
-    private static final String FILENAME = "biologos.json";
+    private static final String epFilename = "biologos.json";
 
     /**
-     * Obtiene todos los biólogos.
+     * Obtiene todos los biologos.
      */
-    public List<Biologo> findAll() {
-        return JsonUtil.readList(FILENAME, Biologo.class);
+    public List<EPBiologo> epFindAll() {
+        return JsonUtil.epReadList(epFilename, EPBiologo.class);
     }
 
     /**
-     * Busca un biólogo por ID.
+     * Busca un biologo por cedula.
      */
-    public Optional<Biologo> findById(String id) {
-        return findAll().stream()
-                .filter(b -> b.getId().equals(id))
+    public Optional<EPBiologo> epFindById(String epCedula) {
+        if (epCedula == null)
+            return Optional.empty();
+        return epFindAll().stream()
+                .filter(epB -> epB.epGetCedula() != null && epB.epGetCedula().equals(epCedula))
                 .findFirst();
     }
 
     /**
-     * Guarda un nuevo biólogo.
+     * Guarda un nuevo biologo.
      */
-    public void save(Biologo biologo) {
-        List<Biologo> list = findAll();
-        list.add(biologo);
-        JsonUtil.writeList(FILENAME, list);
+    public void epSave(EPBiologo epBiologo) {
+        List<EPBiologo> epList = epFindAll();
+        epList.add(epBiologo);
+        JsonUtil.epWriteList(epFilename, epList);
     }
 
     /**
-     * Actualiza un biólogo existente.
+     * Actualiza un biologo existente.
      */
-    public void update(Biologo biologo) {
-        List<Biologo> list = findAll();
-        list.removeIf(b -> b.getId().equals(biologo.getId()));
-        list.add(biologo);
-        JsonUtil.writeList(FILENAME, list);
+    public void epUpdate(EPBiologo epBiologo) {
+        if (epBiologo == null || epBiologo.epGetCedula() == null)
+            return;
+        List<EPBiologo> epList = epFindAll();
+        epList.removeIf(epB -> epB.epGetCedula() != null && epB.epGetCedula().equals(epBiologo.epGetCedula()));
+        epList.add(epBiologo);
+        JsonUtil.epWriteList(epFilename, epList);
     }
 
     /**
-     * Elimina un biólogo por ID.
+     * Elimina un biologo por cedula.
      */
-    public void delete(String id) {
-        List<Biologo> list = findAll();
-        list.removeIf(b -> b.getId().equals(id));
-        JsonUtil.writeList(FILENAME, list);
+    public void epDelete(String epCedula) {
+        if (epCedula == null)
+            return;
+        List<EPBiologo> epList = epFindAll();
+        epList.removeIf(epB -> epB.epGetCedula() != null && epB.epGetCedula().equals(epCedula));
+        JsonUtil.epWriteList(epFilename, epList);
     }
 
     /**
-     * Verifica si un biólogo existe.
+     * Verifica si un biologo existe.
      */
-    public boolean exists(String id) {
-        return findAll().stream()
-                .anyMatch(b -> b.getId().equals(id));
+    public boolean epExists(String epCedula) {
+        return epFindAll().stream()
+                .anyMatch(epB -> epB.epGetCedula().equals(epCedula));
     }
 }

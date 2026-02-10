@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "integraArma": 0,
+    "integraEntrenamiento": 0,
+    "sexo": "MACHO",
+    "estado": "mutado_exito",
+    "id": "135fed92-ff1d-4e7e-be9b-6e1a8ffb24fa",
+    "nombre": "Oso",
+    "integraExtremidad": 0
+  },
+  {
+    "integraArma": 0,
+    "integraEntrenamiento": 0,
+    "sexo": "MACHO",
+    "estado": "mutado_exito",
+    "id": "db603628-7512-4646-aafc-a64b373d3d11",
+    "nombre": "Tigre",
+    "integraExtremidad": 0
+  },
+  {
+    "integraArma": 0,
+    "integraEntrenamiento": 1,
+    "sexo": "MACHO",
+    "estado": "mutado_exito",
+    "id": "7c25ac4e-382e-401f-9d0f-598d9919f5e1",
+    "nombre": "Leon",
+    "integraExtremidad": 0
+  },
+  {
+    "integraArma": 0,
+    "integraEntrenamiento": 1,
+    "sexo": "MACHO",
+    "estado": "mutado_exito",
+    "id": "fa0b8083-8d33-480d-8ef3-b44e37a5541f",
+    "nombre": "Aguila",
+    "integraExtremidad": 0
+  },
+  {
+    "integraArma": 0,
+    "integraEntrenamiento": 3,
+    "sexo": "MACHO",
+    "estado": "mutado_exito",
+    "id": "1fce7b8f-79bb-466f-87af-5f1f1ac3d818",
+    "nombre": "Lobo",
+    "integraExtremidad": 0
+  }
+]
