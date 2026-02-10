@@ -1,0 +1,13 @@
+app\controllers\AnimalMutadoController.class
+app\utils\JsonUtil.class
+app\models\Biologo.class
+app\services\AnimalMutadoService.class
+app\controllers\BiologoController.class
+app\main\MainApp.class
+app\services\BiologoService.class
+app\controllers\WelcomeController.class
+app\models\AnimalMutado.class
+app\utils\ConsoleAuth.class
+app\repositories\BiologoRepository.class
+app\repositories\AnimalMutadoRepository.class
+app\controllers\DashboardController.class

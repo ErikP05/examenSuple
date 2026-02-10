@@ -2,7 +2,9 @@ package app.utils;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
 import java.io.*;
+import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -37,14 +39,9 @@ public class JsonUtil {
                 if (content.trim().isEmpty()) {
                     return new ArrayList<>();
                 }
-                T[] array = gson.fromJson(content, java.lang.reflect.Array.newInstance(type, 0).getClass());
-                List<T> list = new ArrayList<>();
-                if (array != null) {
-                    for (T item : array) {
-                        list.add(item);
-                    }
-                }
-                return list;
+                Type listType = TypeToken.getParameterized(List.class, type).getType();
+                List<T> list = gson.fromJson(content, listType);
+                return list != null ? list : new ArrayList<>();
             }
         } catch (IOException e) {
             System.err.println("Error leyendo archivo " + filename + ": " + e.getMessage());
